@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "civicpulse"
+version = "1.0.0"
+description = "CivicPulse Release 1.0 - complaint analytics pipeline for Kshipra Jal Seva Limited"
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.1", "polars>=1.0", "pandera[polars]>=0.20", "pyarrow>=15"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,9 @@
+category,allowed_hours,clock,has_target,is_billing
+BILLING,,,false,true
+CONTAMINATED WATER,24.0,24X7,true,false
+LEAKAGE,24.0,WORKING,true,false
+LOW PRESSURE,48.0,WORKING,true,false
+METER FAULT,72.0,WORKING,true,false
+NO WATER,12.0,24X7,true,false
+SEWER OVERFLOW,8.0,24X7,true,false
+TANKER REQUEST,,,false,false

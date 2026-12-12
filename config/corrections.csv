@@ -1,0 +1,2 @@
+file_month,shift_minutes,correction_code,reason
+2026-09,330,TZ_SHIFT_UTC_TO_IST,"September file timestamps run 5h30m behind every other month (most common registration time 03:30 vs 09:00). Treated as UTC and shifted to IST. ASSUMPTION pending confirmation of open point 6 with A. Verma."
