@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CivicPulse Release 1.0: complaint analytics for Kshipra Jal Seva Limited
 
 This part of the project covers BRD requirements **R1-R14**: loading, checking, organising and the
@@ -57,3 +58,6 @@ log or test output. `data/` is git-ignored. A test checks every output for them.
 
 See `docs/decision_log.md`. The ones that can change a figure: D1 (clock stop), D2 (September
 timezone), D6 (Zone 7 split), D9 (tanker requests), D4 (export time).
+=======
+CIVICPULSE PHASE 1: Data Foundation and Service Analytics
+>>>>>>> 684b5e55d8c69e04e9daee1a15a843e898af2379
