@@ -8,6 +8,12 @@ core measures. Not yet built: incidents (R15-R17), overdue list (R20), the regul
 ## Run it
 
 ```bash
+-- Github:
+    run git clone https://github.com/salamiXpert/CivicPhase1.git
+    to clone the repository to the local machine
+
+CivicPhase1: 
+        Run pip install -m requirements.txt
 pip install -e ".[dev]"
 # put the twelve monthly files and KJSL_complaints_targets.csv in data/raw/ (never commit them)
 python -m civicpulse rebuild --expect-total 31845    # everything from the raw files, one command
@@ -61,3 +67,5 @@ timezone), D6 (Zone 7 split), D9 (tanker requests), D4 (export time).
 =======
 CIVICPULSE PHASE 1: Data Foundation and Service Analytics
 >>>>>>> 684b5e55d8c69e04e9daee1a15a843e898af2379
+
+

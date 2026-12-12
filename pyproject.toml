@@ -11,6 +11,7 @@ dependencies = ["duckdb>=1.1", "polars>=1.0", "pandera[polars]>=0.20", "pyarrow>
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+dashboard = ["streamlit>=1.40"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

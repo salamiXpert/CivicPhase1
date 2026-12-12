@@ -51,3 +51,4 @@ Base: `agg_daily`. Dimensions: date, category, zone.
 | `opened` | Complaints registered that day | `CAST(sum(opened) AS BIGINT)` |
 | `closed` | Complaints closed that day | `CAST(sum(closed) AS BIGINT)` |
 | `open_eod` | Complaints still open at the end of the day | `CAST(sum(open_eod) AS BIGINT)` |
+

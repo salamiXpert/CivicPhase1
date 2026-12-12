@@ -10,7 +10,7 @@ from pathlib import Path
 import duckdb
 import polars as pl
 
-from . import measures, runlog, warehouse
+from . import dash_data, measures, review, runlog, warehouse
 from .config import FILENAME_RE, TARGETS_FILENAME, data_dir
 from .load import load_month, stage_paths
 
@@ -106,6 +106,17 @@ def cmd_measures(a) -> int:
     return 0
 
 
+def cmd_review_figures(a) -> int:
+    con = dash_data.connect()
+    text = review.markdown(review.compute(con), dash_data.options(con).as_of, review.fingerprint())
+    if a.write:
+        Path(a.write).write_text(text, encoding="utf-8")
+        print(f"written {a.write}")
+    else:
+        print(text)
+    return 0
+
+
 def cmd_docs(a) -> int:
     print(measures.definitions_markdown())
     return 0
@@ -138,6 +149,9 @@ def main(argv=None) -> int:
     s.add_argument("--sql", action="store_true", help="print the query instead of running it")
     s.add_argument("--limit", type=int, default=60)
     s.set_defaults(fn=cmd_measures)
+    s = sub.add_parser("review-figures", help="the three dry-run review figures with reproducing queries")
+    s.add_argument("--write", help="write markdown to this path instead of printing")
+    s.set_defaults(fn=cmd_review_figures)
     s = sub.add_parser("docs", help="print measure definitions as markdown")
     s.set_defaults(fn=cmd_docs)
     a = p.parse_args(argv)

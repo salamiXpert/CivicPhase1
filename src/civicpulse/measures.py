@@ -12,6 +12,7 @@ Conventions
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import date
 
 import duckdb
 
@@ -30,6 +31,7 @@ class MeasureSet:
     table: str
     base: str
     description: str
+    date_col: str = "cal_date"                            # column a date filter applies to
     fixed: dict[str, str] = field(default_factory=dict)   # dimensions always present
     cube: dict[str, str] = field(default_factory=dict)    # dimensions that also roll up to 'ALL'
     measures: dict[str, tuple[str, str]] = field(default_factory=dict)  # name -> (meaning, SQL)
@@ -38,6 +40,7 @@ class MeasureSet:
 COHORT = MeasureSet(
     name="cohort", table="m_cohort", base="fact_complaint WHERE in_measures",
     description="Complaints grouped by the month they were registered (rule 1), as at as_of.",
+    date_col="reg_date",
     cube={"reg_month": "reg_month", "category": "category", "zone": "{zone}"},
     measures={
         "registered": ("Complaints registered", "count(*)"),
@@ -92,31 +95,55 @@ FLOW = MeasureSet(
 SETS = {s.name: s for s in (COHORT, BACKLOG, FLOW)}
 
 
-def measure_sql(name: str, by: list[str] | None = None, zone_level: str = "reporting") -> str:
+def _lit(v: str) -> str:
+    return "'" + str(v).replace("'", "''") + "'"
+
+
+def _filter_sql(ms: MeasureSet, zone_col: str, filters: dict | None) -> list[str]:
+    """WHERE conditions for a filter dict: {"date": (from, to), "category": [...], "zone": [...]}.
+    The date filter is on registration date for `cohort`, on the calendar day for the daily sets."""
+    out = []
+    for key, val in (filters or {}).items():
+        if val is None:
+            continue
+        if key == "date":
+            d0, d1 = (date.fromisoformat(str(x)) for x in val)
+            out.append(f"{ms.date_col} BETWEEN DATE {_lit(d0)} AND DATE {_lit(d1)}")
+        elif key in ("category", "zone"):
+            col = "category" if key == "category" else zone_col
+            out.append(f"{col} IN ({', '.join(_lit(v) for v in val)})" if val else "FALSE")
+        else:
+            raise ValueError(f"unknown filter {key!r}; use date, category or zone")
+    return out
+
+
+def measure_sql(name: str, by: list[str] | None = None, zone_level: str = "reporting",
+                filters: dict | None = None) -> str:
     """SQL for one measure set. by=None gives the materialised table (every cut, rolled up to
-    'ALL'); by=[...] gives exactly that cut."""
+    'ALL'); by=[...] gives exactly that cut; by=[] gives one grand-total row. `filters` narrows
+    the rows first. The text returned is exactly what is run, so it can be shown and re-run."""
     ms = SETS[name]
     zone = "zone_reporting" if zone_level == "reporting" else "zone"
     dims = {d: c.replace("{zone}", zone) for d, c in {**ms.fixed, **ms.cube}.items()}
     meas = ",\n       ".join(f"{sql} AS {m}" for m, (_, sql) in ms.measures.items())
     base, _, where = ms.base.partition(" WHERE ")
-    where_sql = f"\nWHERE {where}" if where else ""
+    conds = ([where] if where else []) + _filter_sql(ms, zone, filters)
+    where_sql = ("\nWHERE " + "\n  AND ".join(conds)) if conds else ""
     if by is None:
         sel = [f"{dims[d]} AS {d}" for d in ms.fixed] + \
               [f"COALESCE(CAST({dims[d]} AS VARCHAR), 'ALL') AS {d}" for d in ms.cube]
         group = ", ".join(list(dict.fromkeys(dims[d] for d in ms.fixed)) +
                           ([f"CUBE({', '.join(dims[d] for d in ms.cube)})"] if ms.cube else []))
-        n = len(sel)
     else:
         bad = [d for d in by if d not in dims]
         if bad:
             raise ValueError(f"unknown dimension(s) {bad}; choose from {list(dims)}")
         sel = [f"{dims[d]} AS {d}" for d in by]
         group = ", ".join(dims[d] for d in by)
-        n = len(sel)
-    order = ", ".join(str(i + 1) for i in range(n))
-    return (f"SELECT {', '.join(sel)},\n       {meas}\nFROM {base}{where_sql}\n"
-            f"GROUP BY {group}\nORDER BY {order}")
+    head = ", ".join(sel) + ",\n       " if sel else ""
+    tail = (f"\nGROUP BY {group}\nORDER BY {', '.join(str(i + 1) for i in range(len(sel)))}"
+            if group else "")
+    return f"SELECT {head}{meas}\nFROM {base}{where_sql}{tail}"
 
 
 def materialise(con: duckdb.DuckDBPyConnection) -> list[str]:
