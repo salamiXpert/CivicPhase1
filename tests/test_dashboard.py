@@ -126,3 +126,11 @@ def test_filters_in_measure_sql(built):
     assert one(category=["O'Brien"]) == 0              # quotes are escaped, not executed
     with pytest.raises(ValueError, match="unknown filter"):
         measures.measure_sql("cohort", [], filters={"colour": ["red"]})
+
+
+def test_hosted_entry_point_runs_the_dashboard_and_reruns_cleanly(built):
+    """streamlit_app.py is what Streamlit Community Cloud runs; it must work on every rerun."""
+    at = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30).run()
+    assert not at.exception and len(at.metric) == 5
+    at.multiselect(key="categories").set_value(["NO WATER"]).run()
+    assert not at.exception and [m.value for m in at.metric if m.label == "Complaints registered"][0] == "10"

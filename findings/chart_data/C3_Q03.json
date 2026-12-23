@@ -1,0 +1,122 @@
+[
+ {
+  "month": "Nov 25",
+  "kind": "Closed late",
+  "pct": 8.32
+ },
+ {
+  "month": "Nov 25",
+  "kind": "Still open past target",
+  "pct": 9.15
+ },
+ {
+  "month": "Dec 25",
+  "kind": "Closed late",
+  "pct": 8.43
+ },
+ {
+  "month": "Dec 25",
+  "kind": "Still open past target",
+  "pct": 9.81
+ },
+ {
+  "month": "Jan 26",
+  "kind": "Closed late",
+  "pct": 8.15
+ },
+ {
+  "month": "Jan 26",
+  "kind": "Still open past target",
+  "pct": 8.92
+ },
+ {
+  "month": "Feb 26",
+  "kind": "Closed late",
+  "pct": 9.16
+ },
+ {
+  "month": "Feb 26",
+  "kind": "Still open past target",
+  "pct": 12.27
+ },
+ {
+  "month": "Mar 26",
+  "kind": "Closed late",
+  "pct": 9.25
+ },
+ {
+  "month": "Mar 26",
+  "kind": "Still open past target",
+  "pct": 8.9
+ },
+ {
+  "month": "Apr 26",
+  "kind": "Closed late",
+  "pct": 8.7
+ },
+ {
+  "month": "Apr 26",
+  "kind": "Still open past target",
+  "pct": 12.29
+ },
+ {
+  "month": "May 26",
+  "kind": "Closed late",
+  "pct": 9.54
+ },
+ {
+  "month": "May 26",
+  "kind": "Still open past target",
+  "pct": 9.66
+ },
+ {
+  "month": "Jun 26",
+  "kind": "Closed late",
+  "pct": 11.2
+ },
+ {
+  "month": "Jun 26",
+  "kind": "Still open past target",
+  "pct": 11.2
+ },
+ {
+  "month": "Jul 26",
+  "kind": "Closed late",
+  "pct": 9.67
+ },
+ {
+  "month": "Jul 26",
+  "kind": "Still open past target",
+  "pct": 10.31
+ },
+ {
+  "month": "Aug 26",
+  "kind": "Closed late",
+  "pct": 9.97
+ },
+ {
+  "month": "Aug 26",
+  "kind": "Still open past target",
+  "pct": 9.88
+ },
+ {
+  "month": "Sep 26",
+  "kind": "Closed late",
+  "pct": 9.59
+ },
+ {
+  "month": "Sep 26",
+  "kind": "Still open past target",
+  "pct": 10.19
+ },
+ {
+  "month": "Oct 26",
+  "kind": "Closed late",
+  "pct": 11.84
+ },
+ {
+  "month": "Oct 26",
+  "kind": "Still open past target",
+  "pct": 9.36
+ }
+]

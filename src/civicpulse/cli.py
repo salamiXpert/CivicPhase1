@@ -10,7 +10,7 @@ from pathlib import Path
 import duckdb
 import polars as pl
 
-from . import dash_data, measures, review, runlog, warehouse
+from . import dash_data, findings, measures, review, runlog, warehouse
 from .config import FILENAME_RE, TARGETS_FILENAME, data_dir
 from .load import load_month, stage_paths
 
@@ -117,6 +117,17 @@ def cmd_review_figures(a) -> int:
     return 0
 
 
+def cmd_findings(a) -> int:
+    try:
+        r = findings.build(Path(a.out) if a.out else None)
+    except findings.StoryChanged as exc:
+        print(f"findings not written: the data no longer supports the report text: {exc}", file=sys.stderr)
+        return 1
+    print(f"written {a.out or 'findings'}/report.md, numbers.csv and chart_data/ "
+          f"({len(r['used'])} numbers, {len(r['charts'])} charts)")
+    return 0
+
+
 def cmd_docs(a) -> int:
     print(measures.definitions_markdown())
     return 0
@@ -152,6 +163,9 @@ def main(argv=None) -> int:
     s = sub.add_parser("review-figures", help="the three dry-run review figures with reproducing queries")
     s.add_argument("--write", help="write markdown to this path instead of printing")
     s.set_defaults(fn=cmd_review_figures)
+    s = sub.add_parser("findings", help="regenerate the findings report text, numbers and chart data")
+    s.add_argument("--out", help="output folder (default: findings/)")
+    s.set_defaults(fn=cmd_findings)
     s = sub.add_parser("docs", help="print measure definitions as markdown")
     s.set_defaults(fn=cmd_docs)
     a = p.parse_args(argv)

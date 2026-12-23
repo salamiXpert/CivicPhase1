@@ -1,0 +1,119 @@
+[
+ {
+  "zone": "Zone 4",
+  "miss_pct": 26.58,
+  "lo": 24.01,
+  "hi": 29.32,
+  "n": 1061,
+  "worst": true,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 9",
+  "miss_pct": 25.96,
+  "lo": 22.3,
+  "hi": 29.98,
+  "n": 497,
+  "worst": true,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 10",
+  "miss_pct": 19.78,
+  "lo": 17.07,
+  "hi": 22.81,
+  "n": 738,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 7",
+  "miss_pct": 19.56,
+  "lo": 17.4,
+  "hi": 21.92,
+  "n": 1181,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "No zone",
+  "miss_pct": 19.41,
+  "lo": 15.7,
+  "hi": 23.74,
+  "n": 371,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 6",
+  "miss_pct": 19.05,
+  "lo": 16.13,
+  "hi": 22.36,
+  "n": 609,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 2",
+  "miss_pct": 18.46,
+  "lo": 15.67,
+  "hi": 21.63,
+  "n": 650,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 12",
+  "miss_pct": 18.24,
+  "lo": 15.51,
+  "hi": 21.31,
+  "n": 680,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 1",
+  "miss_pct": 18.22,
+  "lo": 15.47,
+  "hi": 21.34,
+  "n": 664,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 8",
+  "miss_pct": 17.92,
+  "lo": 15.26,
+  "hi": 20.93,
+  "n": 703,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 5",
+  "miss_pct": 17.24,
+  "lo": 14.24,
+  "hi": 20.72,
+  "n": 522,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 11",
+  "miss_pct": 16.94,
+  "lo": 14.18,
+  "hi": 20.11,
+  "n": 614,
+  "worst": false,
+  "all_zones_pct": 19.77
+ },
+ {
+  "zone": "Zone 3",
+  "miss_pct": 16.93,
+  "lo": 14.44,
+  "hi": 19.74,
+  "n": 768,
+  "worst": false,
+  "all_zones_pct": 19.77
+ }
+]

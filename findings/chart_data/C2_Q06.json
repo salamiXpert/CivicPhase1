@@ -1,0 +1,146 @@
+[
+ {
+  "month": "Nov 25",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 24.47,
+  "n": 94
+ },
+ {
+  "month": "Nov 25",
+  "group": "All other zones",
+  "miss_pct": 16.17,
+  "n": 507
+ },
+ {
+  "month": "Dec 25",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 27.47,
+  "n": 91
+ },
+ {
+  "month": "Dec 25",
+  "group": "All other zones",
+  "miss_pct": 16.53,
+  "n": 490
+ },
+ {
+  "month": "Jan 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 19.61,
+  "n": 102
+ },
+ {
+  "month": "Jan 26",
+  "group": "All other zones",
+  "miss_pct": 16.61,
+  "n": 548
+ },
+ {
+  "month": "Feb 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 27.78,
+  "n": 108
+ },
+ {
+  "month": "Feb 26",
+  "group": "All other zones",
+  "miss_pct": 20.15,
+  "n": 536
+ },
+ {
+  "month": "Mar 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 24.42,
+  "n": 86
+ },
+ {
+  "month": "Mar 26",
+  "group": "All other zones",
+  "miss_pct": 17.02,
+  "n": 476
+ },
+ {
+  "month": "Apr 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 18.87,
+  "n": 106
+ },
+ {
+  "month": "Apr 26",
+  "group": "All other zones",
+  "miss_pct": 21.39,
+  "n": 561
+ },
+ {
+  "month": "May 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 31.43,
+  "n": 140
+ },
+ {
+  "month": "May 26",
+  "group": "All other zones",
+  "miss_pct": 16.51,
+  "n": 636
+ },
+ {
+  "month": "Jun 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 28.57,
+  "n": 161
+ },
+ {
+  "month": "Jun 26",
+  "group": "All other zones",
+  "miss_pct": 20.96,
+  "n": 687
+ },
+ {
+  "month": "Jul 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 30.67,
+  "n": 163
+ },
+ {
+  "month": "Jul 26",
+  "group": "All other zones",
+  "miss_pct": 17.74,
+  "n": 778
+ },
+ {
+  "month": "Aug 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 22.46,
+  "n": 187
+ },
+ {
+  "month": "Aug 26",
+  "group": "All other zones",
+  "miss_pct": 19.32,
+  "n": 916
+ },
+ {
+  "month": "Sep 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 25.67,
+  "n": 187
+ },
+ {
+  "month": "Sep 26",
+  "group": "All other zones",
+  "miss_pct": 18.43,
+  "n": 814
+ },
+ {
+  "month": "Oct 26",
+  "group": "Zone 4 and Zone 9",
+  "miss_pct": 31.58,
+  "n": 133
+ },
+ {
+  "month": "Oct 26",
+  "group": "All other zones",
+  "miss_pct": 18.69,
+  "n": 551
+ }
+]

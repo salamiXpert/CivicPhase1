@@ -1,0 +1,16 @@
+[
+ {
+  "half": "first",
+  "from": "Nov 25",
+  "to": "Apr 26",
+  "late_pct": 8.66,
+  "open_pct": 10.28
+ },
+ {
+  "half": "last",
+  "from": "May 26",
+  "to": "Oct 26",
+  "late_pct": 10.22,
+  "open_pct": 10.13
+ }
+]

@@ -1,7 +1,12 @@
 # Raw client files contain names and phone numbers: never commit (Annexure A.3)
-data/
+data/raw/*
+!data/raw/.gitkeep
+data/stage/
+data/warehouse.duckdb
 *.duckdb
+# data/marts/*.parquet IS committed: it has no names or phone numbers and is all the hosted dashboard reads
 __pycache__/
 .pytest_cache/
 *.egg-info/
 .venv/
+.streamlit/secrets.toml

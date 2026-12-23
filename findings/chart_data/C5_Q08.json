@@ -1,0 +1,26 @@
+[
+ {
+  "age_band": "up to 30 days",
+  "n": 1,
+  "over_cutoff": false,
+  "cutoff_days": 90
+ },
+ {
+  "age_band": "31 to 90 days",
+  "n": 165,
+  "over_cutoff": false,
+  "cutoff_days": 90
+ },
+ {
+  "age_band": "91 to 180 days",
+  "n": 296,
+  "over_cutoff": true,
+  "cutoff_days": 90
+ },
+ {
+  "age_band": "more than 180 days",
+  "n": 461,
+  "over_cutoff": true,
+  "cutoff_days": 90
+ }
+]

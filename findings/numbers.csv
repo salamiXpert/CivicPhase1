@@ -1,0 +1,70 @@
+key,value,stored_query,what_it_is
+worst1,Zone 4,Q01,Zone with the highest leak miss rate
+w1_pct,26.578699340245056,Q01,Share of leak complaints in Zone 4 that missed the target
+w1_n,1061,Q01,Leak complaints in Zone 4
+w1_late_pct,17.247879359095194,Q01,Share of leak complaints in Zone 4 closed late
+worst2,Zone 9,Q01,Zone with the second highest leak miss rate
+w2_pct,25.95573440643863,Q01,Share of leak complaints in Zone 9 that missed the target
+w2_n,497,Q01,Leak complaints in Zone 9
+w2_late_pct,14.486921529175051,Q01,Share of leak complaints in Zone 9 closed late
+third,Zone 10,Q01,The zone with the next highest miss rate
+third_pct,19.78319783197832,Q01,Miss rate in that zone
+rest_min_pct,16.927083333333332,Q02,Lowest miss rate among the other zones
+rest_max_pct,19.78319783197832,Q02,Highest miss rate among the other zones
+rest_late_min,6.896551724137931,Q01,Lowest closed-late share among the other zones
+rest_late_max,9.652836579170195,Q01,Highest closed-late share among the other zones
+worst_pct,26.37997432605905,Q02,Miss rate in the two worst zones together
+rest_pct,18.4,Q02,Miss rate in all other leak complaints
+worst_missed,411,Q02,Leak complaints that missed the target in the two worst zones
+miss_pct,19.772576727754473,Q02,Share of all leak complaints that missed the target
+late_pct,9.582689335394127,Q02,Share of all leak complaints closed late
+open_all,10.189887392360344,Q02,Share of all leak complaints still open past the target
+missed,1791,Q02,Leak complaints that missed the target
+allowed_hours,24.0,Q02,Working hours allowed to close a leak complaint (targets file)
+excess_misses,124.32800000000003,Q02,Misses in the two worst zones above what the other zones' rate would give
+excess_share,6.941820212171972,Q02,That excess as a share of all misses
+open_share_of_misses,51.535455053042995,Q02,Share of all misses that are still-open complaints
+unalloc_n,371,Q01,Leak complaints with no zone
+unalloc_pct,19.40700808625337,Q01,Miss rate among leak complaints with no zone
+half_months,6,Q04,Months in each half of the year
+first_miss,18.94736842105263,Q04,"Miss rate, first six months"
+first_late,8.663967611336032,Q04,"Share closed late, first six months"
+first_open,10.2834008097166,Q04,"Share still open past target, first six months"
+first_median,20.533333333333335,Q04,"Median hours to close, first six months"
+first_p90,89.36000000000008,Q04,"90th percentile hours to close, first six months"
+last_miss,20.343732486456194,Q04,"Miss rate, last six months"
+last_late,10.218569026713991,Q04,"Share closed late, last six months"
+last_open,10.1251634597422,Q04,"Share still open past target, last six months"
+last_median,21.35,Q04,"Median hours to close, last six months"
+last_p90,95.68333333333334,Q04,"90th percentile hours to close, last six months"
+miss_change,1.3963640654035603,Q05,"Change in miss share, points"
+miss_change_lo,-0.2635507222739222,Q05,Low end of the likely range of that change
+miss_change_hi,3.0562788530810425,Q05,High end of the likely range of that change
+late_change,1.5546014153779597,Q05,"Change in late share, points"
+late_change_lo,0.33849669573996977,Q05,Low end of the likely range of that change
+late_change_hi,2.7707061350159496,Q05,High end of the likely range of that change
+months,12,Q07,Months of data
+months_worst_higher,11,Q07,Months in which the two worst zones were above the rest
+w1_first,23.425692695214106,Q10,"Miss rate in Zone 4, first six months"
+w1_last,28.46385542168675,Q10,"Miss rate in Zone 4, last six months"
+w2_first,24.210526315789473,Q10,"Miss rate in Zone 9, first six months"
+w2_last,27.035830618892508,Q10,"Miss rate in Zone 9, last six months"
+first_n,601,Q03,Leak complaints in the first month
+first_month_name,November 2025,Q03,First month
+peak_n,1103,Q03,Leak complaints in the busiest month
+peak_month_name,August 2026,Q03,Busiest month
+last_n,684,Q03,Leak complaints in the last month
+last_month_name,October 2026,Q03,Last month
+prev_n,1001,Q03,Leak complaints in the month before the last
+prev_month_name,September 2026,Q03,Month before the last
+data_from_name,November 2025,Q03,First month of data
+data_to_name,October 2026,Q03,Last month of data
+od_n,923,Q09,Leak complaints still open past the target
+od_median,180.0,Q09,Median age in days of those complaints
+od_pct_gt90,82.0151679306609,Q09,Share of them older than the cutoff
+age_cutoff_days,90,Q09,Age cutoff in days
+as_of_date,2026-11-30,Q09,When the register was exported (latest time in the files)
+largest_group,9,Q11,Most leak complaints in one zone within the window
+window_hours,6,Q11,Window in hours
+fingerprint,260fb511c125,-,Short hash of the twelve raw files as loaded
+_tie_out,0.0,Q02,Check: within-time share from the shared measure definitions minus Q02's
