@@ -70,21 +70,28 @@ class Env:
             con.close()
 
     def set_corrections(self, text: str):
-        (self.config / "corrections.csv").write_text(text, encoding="utf-8")
+        (self.config / "corrections.csv").write_text(text, encoding="utf-8", newline="")
 
     def set_holidays(self, dates: list[str]):
         (self.config / "holidays.csv").write_text(
-            "holiday_date,name\n" + "".join(f"{x},Test holiday\n" for x in dates), encoding="utf-8")
+            "holiday_date,name\n" + "".join(f"{x},Test holiday\n" for x in dates),
+            encoding="utf-8",
+            newline="",
+        )
 
 
 @pytest.fixture
 def env(tmp_path, monkeypatch) -> Env:
     cfg = tmp_path / "config"
     shutil.copytree(ROOT / "config", cfg)
-    (cfg / "corrections.csv").write_text("file_month,shift_minutes,correction_code,reason\n")
+    (cfg / "corrections.csv").write_text(
+        "file_month,shift_minutes,correction_code,reason\n",
+        encoding="utf-8",
+        newline="",
+    )
     raw = tmp_path / "raw"
     raw.mkdir()
-    (raw / "targets.csv").write_text(TARGETS, encoding="utf-8")
+    (raw / "targets.csv").write_text(TARGETS, encoding="utf-8", newline="")
     monkeypatch.setenv("CIVICPULSE_CONFIG", str(cfg))
     monkeypatch.setenv("CIVICPULSE_DATA", str(tmp_path / "data"))
     return Env(tmp_path, tmp_path / "data", raw, cfg)

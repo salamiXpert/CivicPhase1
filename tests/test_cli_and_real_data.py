@@ -13,7 +13,7 @@ from conftest import TARGETS, d, row
 def test_rebuild_from_raw_files_with_one_command_is_repeatable(env, capsys):
     env.write("2026-03", [row("A", d(2), d(3)), row("B", d(3), typ="TEST"), row("A", d(2), d(3), source="PHONE")])
     env.write("2026-04", [row("C", d(2, month=4), d(3, month=4)), row("D", d(5, month=4))])
-    (env.raw / TARGETS_FILENAME).write_text(TARGETS)
+    (env.raw / TARGETS_FILENAME).write_text(TARGETS, encoding="utf-8", newline="")
     args = ["rebuild", "--raw", str(env.raw), "--as-of", "2026-04-30 12:00:00", "--expect-total", "5"]
     assert cli.main(args) == 0
     first = pl.read_parquet(env.data / "marts" / "m_cohort.parquet")
@@ -25,7 +25,7 @@ def test_rebuild_from_raw_files_with_one_command_is_repeatable(env, capsys):
 
 def test_rebuild_fails_loudly_when_the_expected_total_is_wrong(env):
     env.write("2026-03", [row("A", d(2), d(3))])
-    (env.raw / TARGETS_FILENAME).write_text(TARGETS)
+    (env.raw / TARGETS_FILENAME).write_text(TARGETS, encoding="utf-8", newline="")
     assert cli.main(["rebuild", "--raw", str(env.raw), "--expect-total", "99"]) == 1
 
 

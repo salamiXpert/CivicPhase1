@@ -7,7 +7,7 @@ WITH t AS (
     SELECT upper(trim(COMP_TYPE))                 AS category,
            CAST(TIME_ALLOWED_HRS AS DOUBLE)       AS allowed_hours,
            upper(trim(CLOCK))                     AS clock
-    FROM read_csv('{{targets}}', header = true, all_varchar = true)
+    FROM read_csv('{{targets}}', delim = ',', header = true, all_varchar = true)
 ),
 seen AS (SELECT DISTINCT category FROM read_parquet('{{clean_glob}}', union_by_name = true)),
 every AS (SELECT category FROM seen UNION SELECT category FROM t)
